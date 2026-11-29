@@ -79,6 +79,124 @@ main {
   padding: 0 1.5rem 3rem;
 }
 
+/* ---------- TELEGRAM HERO ---------- */
+
+.tg-promo {
+  position: relative;
+  background: var(--ink);
+  color: var(--paper);
+  border: 2.5px solid var(--ink);
+  box-shadow: 6px 6px 0 var(--yellow);
+  padding: 1.75rem;
+  margin: 0 0 2.5rem;
+  transform: rotate(-0.4deg);
+}
+
+.tg-badge {
+  position: absolute;
+  top: -12px;
+  right: 20px;
+  background: var(--red);
+  color: #fff;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.65rem;
+  font-weight: 700;
+  padding: 4px 10px;
+  border: 2px solid var(--ink);
+  letter-spacing: 0.08em;
+  transform: rotate(4deg);
+  z-index: 2;
+}
+
+.tg-head {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.tg-avatar {
+  width: 76px;
+  height: 76px;
+  border-radius: 50%;
+  border: 3px solid var(--yellow);
+  object-fit: cover;
+  flex-shrink: 0;
+  background: #333;
+}
+
+.tg-meta {
+  flex: 1;
+  min-width: 0;
+}
+
+.tg-name {
+  font-family: 'Bricolage Grotesque', sans-serif;
+  font-size: clamp(1.3rem, 4vw, 1.75rem);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: var(--paper);
+  line-height: 1.05;
+}
+
+.tg-desc {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.72rem;
+  color: #a8a8a8;
+  margin-top: 0.4rem;
+  letter-spacing: 0.03em;
+  line-height: 1.4;
+}
+
+.tg-actions {
+  display: flex;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+
+.tg-cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  padding: 0.8rem 1.1rem;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.8rem;
+  font-weight: 700;
+  text-decoration: none;
+  border: 2px solid var(--ink);
+  letter-spacing: 0.03em;
+  transition: transform 0.1s, box-shadow 0.1s, background 0.15s, color 0.15s;
+}
+
+.tg-cta-primary {
+  background: var(--yellow);
+  color: var(--ink);
+  box-shadow: 3px 3px 0 var(--paper);
+  flex: 1;
+}
+
+.tg-cta-primary:hover {
+  transform: translate(-1px, -1px);
+  box-shadow: 4px 4px 0 var(--paper);
+}
+
+.tg-cta-primary:active {
+  transform: translate(3px, 3px);
+  box-shadow: 0 0 0 var(--paper);
+}
+
+.tg-cta-secondary {
+  background: transparent;
+  color: var(--paper);
+  border-color: var(--paper);
+}
+
+.tg-cta-secondary:hover {
+  background: var(--paper);
+  color: var(--ink);
+}
+
 /* ---------- SEARCH ---------- */
 
 .search-wrap {
@@ -121,57 +239,6 @@ main {
 .search-wrap input:focus {
   box-shadow: 4px 4px 0 var(--red);
   border-color: var(--red);
-}
-
-/* ---------- COMMUNITY BAND ---------- */
-
-.community {
-  margin: 0 0 3rem;
-}
-
-.community-inner {
-  display: flex;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 0.75rem;
-  padding: 1rem 1.2rem;
-  background: var(--yellow);
-  border: 2.5px solid var(--ink);
-  box-shadow: 5px 5px 0 var(--ink);
-  transform: rotate(-0.6deg);
-}
-
-.community-label {
-  font-family: 'JetBrains Mono', monospace;
-  font-size: 0.75rem;
-  font-weight: 700;
-  letter-spacing: 0.05em;
-  margin-right: auto;
-}
-
-.tg-link {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.4rem;
-  padding: 0.5rem 0.85rem;
-  background: var(--ink);
-  color: var(--paper);
-  font-family: 'JetBrains Mono', monospace;
-  font-size: 0.75rem;
-  font-weight: 700;
-  text-decoration: none;
-  border: 2px solid var(--ink);
-  transition: transform 0.15s, background 0.15s, box-shadow 0.15s;
-}
-
-.tg-link:hover {
-  transform: translate(-1px, -1px);
-  background: var(--red);
-  box-shadow: 2px 2px 0 var(--ink);
-}
-
-.tg-arrow {
-  font-size: 0.85rem;
 }
 
 /* ---------- GRID & CARD ---------- */
@@ -332,35 +399,104 @@ footer {
   color: #999;
 }
 
+/* ---------- FLOATING CTA (desktop: hidden) ---------- */
+
+.tg-float {
+  display: none;
+}
+
 /* ---------- MOBILE ---------- */
 
 @media (max-width: 640px) {
   header {
     padding: 2rem 1rem 1.5rem;
   }
+
   main {
     padding: 0 1rem 2rem;
   }
+
+  /* Telegram hero – mobile tweaks */
+  .tg-promo {
+    padding: 1.25rem;
+    transform: rotate(0);
+    box-shadow: 4px 4px 0 var(--yellow);
+  }
+
+  .tg-head {
+    gap: 0.75rem;
+    margin-bottom: 1.2rem;
+  }
+
+  .tg-avatar {
+    width: 56px;
+    height: 56px;
+  }
+
+  .tg-name {
+    font-size: 1.25rem;
+  }
+
+  .tg-desc {
+    font-size: 0.65rem;
+  }
+
+  .tg-actions {
+    flex-direction: column;
+  }
+
+  .tg-cta {
+    width: 100%;
+    padding: 0.9rem 1rem;
+    font-size: 0.8rem;
+  }
+
+  /* Grid */
   .apk-grid {
     grid-template-columns: 1fr;
     gap: 1.2rem;
   }
+
   .apk-card {
     transform: rotate(0);
   }
+
   .apk-card:hover {
     transform: translate(-2px, -2px);
   }
-  .community-inner {
-    transform: rotate(0);
-  }
-  .community-label {
-    width: 100%;
-    margin-right: 0;
-    margin-bottom: 0.25rem;
-  }
-  .tg-link {
-    flex: 1;
+
+  /* Floating CTA muncul */
+  .tg-float {
+    display: flex;
+    position: fixed;
+    left: 12px;
+    right: 12px;
+    bottom: 12px;
+    align-items: center;
     justify-content: center;
+    gap: 0.6rem;
+    padding: 0.75rem 1rem;
+    background: var(--yellow);
+    color: var(--ink);
+    border: 2.5px solid var(--ink);
+    box-shadow: 4px 4px 0 var(--ink);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.85rem;
+    font-weight: 700;
+    text-decoration: none;
+    z-index: 100;
+  }
+
+  .tg-float img {
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    border: 2px solid var(--ink);
+    object-fit: cover;
+  }
+
+  /* beri ruang bawah supaya footer tidak ketutup floating */
+  body {
+    padding-bottom: 80px;
   }
   }
