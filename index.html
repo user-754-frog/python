@@ -3,37 +3,44 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Nobz King — Download APK</title>
-  <meta name="description" content="Download APK pilihan di Nobz King. Cepat, simple, dan langsung.">
+  <title>nobz·king — apk vault</title>
+  <meta name="description" content="Koleksi APK pilihan. Dikurasi manual, satu per satu.">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;700;800&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
   <header>
-    <h1>👑 Nobz King</h1>
-    <p>Download APK pilihan, langsung tanpa ribet.</p>
+    <div class="brand">
+      <h1>nobz<span class="dot">·</span>king</h1>
+      <p class="subtitle">— apk vault</p>
+    </div>
+    <p class="tagline">Koleksi pribadi · dikurasi manual</p>
   </header>
 
   <main>
-    <div class="search-box">
-      <input 
-        type="text" 
-        id="searchInput" 
-        placeholder="Cari APK... (contoh: Alight Motion)" 
+    <div class="search-wrap">
+      <input
+        type="text"
+        id="searchInput"
+        placeholder="cari nama apk..."
         autocomplete="off"
       >
     </div>
 
-    <div id="apkList" class="apk-grid">
-      <!-- Kartu APK akan dirender oleh JavaScript -->
-    </div>
+    <div id="apkList" class="apk-grid"></div>
 
-    <p id="emptyMessage" class="empty-message" style="display: none;">
-      Tidak ada APK yang cocok dengan pencarianmu.
+    <p id="emptyMessage" class="empty-message" style="display:none;">
+      Nggak ada yang cocok.<br>
+      Coba kata lain, atau cek ejaan.
     </p>
   </main>
 
   <footer>
-    <p>&copy; 2026 Nobz King. Semua APK adalah milik pengembang masing-masing.</p>
+    <p>nobz·king — semua apk milik pengembang masing-masing</p>
   </footer>
 
   <script src="app.js"></script>
