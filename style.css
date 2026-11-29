@@ -24,6 +24,8 @@ body {
   background-attachment: fixed;
 }
 
+/* ---------- HEADER ---------- */
+
 header {
   max-width: 1100px;
   width: 100%;
@@ -67,6 +69,8 @@ header .tagline {
   letter-spacing: 0.02em;
 }
 
+/* ---------- MAIN ---------- */
+
 main {
   flex: 1;
   max-width: 1100px;
@@ -80,7 +84,7 @@ main {
 .search-wrap {
   position: relative;
   max-width: 560px;
-  margin: 0 0 3.5rem;
+  margin: 0 0 2rem;
 }
 
 .search-wrap::before {
@@ -119,6 +123,57 @@ main {
   border-color: var(--red);
 }
 
+/* ---------- COMMUNITY BAND ---------- */
+
+.community {
+  margin: 0 0 3rem;
+}
+
+.community-inner {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  padding: 1rem 1.2rem;
+  background: var(--yellow);
+  border: 2.5px solid var(--ink);
+  box-shadow: 5px 5px 0 var(--ink);
+  transform: rotate(-0.6deg);
+}
+
+.community-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  margin-right: auto;
+}
+
+.tg-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.5rem 0.85rem;
+  background: var(--ink);
+  color: var(--paper);
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-decoration: none;
+  border: 2px solid var(--ink);
+  transition: transform 0.15s, background 0.15s, box-shadow 0.15s;
+}
+
+.tg-link:hover {
+  transform: translate(-1px, -1px);
+  background: var(--red);
+  box-shadow: 2px 2px 0 var(--ink);
+}
+
+.tg-arrow {
+  font-size: 0.85rem;
+}
+
 /* ---------- GRID & CARD ---------- */
 
 .apk-grid {
@@ -146,7 +201,6 @@ main {
   box-shadow: 8px 8px 0 var(--ink);
 }
 
-/* tape di sebagian kartu */
 .apk-card[data-tape="true"]::after {
   content: "";
   position: absolute;
@@ -188,7 +242,6 @@ main {
   overflow: hidden;
 }
 
-/* sticker badge */
 .sticker {
   position: absolute;
   top: -10px;
@@ -204,7 +257,6 @@ main {
   z-index: 2;
 }
 
-/* download button */
 .download-btn {
   display: inline-block;
   padding: 0.5rem 0.85rem;
@@ -257,6 +309,29 @@ footer {
   letter-spacing: 0.03em;
 }
 
+.footer-links {
+  margin-top: 0.75rem;
+}
+
+.footer-links a {
+  color: var(--ink);
+  text-decoration: none;
+  font-weight: 700;
+  border-bottom: 1.5px solid var(--ink);
+  padding-bottom: 1px;
+  transition: color 0.15s, border-color 0.15s;
+}
+
+.footer-links a:hover {
+  color: var(--red);
+  border-color: var(--red);
+}
+
+.footer-links .sep {
+  margin: 0 0.5rem;
+  color: #999;
+}
+
 /* ---------- MOBILE ---------- */
 
 @media (max-width: 640px) {
@@ -275,5 +350,17 @@ footer {
   }
   .apk-card:hover {
     transform: translate(-2px, -2px);
+  }
+  .community-inner {
+    transform: rotate(0);
+  }
+  .community-label {
+    width: 100%;
+    margin-right: 0;
+    margin-bottom: 0.25rem;
+  }
+  .tg-link {
+    flex: 1;
+    justify-content: center;
   }
   }
